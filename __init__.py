@@ -15,8 +15,8 @@ from ovos_skill_youtube_music.version import VERSION_MAJOR
 
 class YoutubeMusicSkill(OVOSCommonPlaybackSkill):
     def __init__(self, *args, **kwargs):
-        log_deprecation("ovos-skill-youtube-music is deprecated, install "
-                        "ovos-media-provider-youtube-music instead",
+        log_deprecation("ovos-skill-youtube-music is deprecated, its successor is "
+                        "ovos-media-provider-youtube-music",
                         deprecation_version=f"{VERSION_MAJOR + 1}.0.0")
         super().__init__(supported_media=[MediaType.MUSIC, MediaType.GENERIC],
                          skill_icon=join(dirname(__file__), "res", "ytmus.png"),
