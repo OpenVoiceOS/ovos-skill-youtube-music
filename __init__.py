@@ -2,6 +2,7 @@ from os.path import join, dirname
 from typing import Iterable, Union
 
 from ovos_utils import classproperty
+from ovos_utils.log import log_deprecation
 from ovos_utils.ocp import MediaType, PlaybackType, Playlist, MediaEntry
 from ovos_utils.parse import fuzzy_match, MatchStrategy
 from ovos_utils.process_utils import RuntimeRequirements
@@ -9,9 +10,14 @@ from ovos_workshop.decorators import ocp_search
 from ovos_workshop.skills.common_play import OVOSCommonPlaybackSkill
 from tutubo.ytmus import search_yt_music, MusicVideo, MusicAlbum, MusicPlaylist, MusicArtist
 
+from ovos_skill_youtube_music.version import VERSION_MAJOR
+
 
 class YoutubeMusicSkill(OVOSCommonPlaybackSkill):
     def __init__(self, *args, **kwargs):
+        log_deprecation("ovos-skill-youtube-music is deprecated, its successor is "
+                        "ovos-media-provider-youtube-music",
+                        deprecation_version=f"{VERSION_MAJOR + 1}.0.0")
         super().__init__(supported_media=[MediaType.MUSIC, MediaType.GENERIC],
                          skill_icon=join(dirname(__file__), "res", "ytmus.png"),
                          skill_voc_filename="youtube_music_skill",
@@ -67,13 +73,13 @@ class YoutubeMusicSkill(OVOSCommonPlaybackSkill):
 
         idx = 0
         for v in self.search_yt(phrase):
-            if isinstance(v, MusicPlaylist):
+            if isinstance(v, (MusicPlaylist, MusicArtist)):
                 # albums / artists / playlists
                 score = self.calc_score(phrase, v, idx,
                                         base_score=base_score,
                                         media_type=media_type)
                 if isinstance(v, MusicArtist):
-                    title = v.artist + " (Featured Tracks)"
+                    title = v.name + " (Featured Tracks)"
                 elif isinstance(v, MusicAlbum):
                     title = v.title + " (Full Album)"
                 elif isinstance(v, MusicPlaylist):
