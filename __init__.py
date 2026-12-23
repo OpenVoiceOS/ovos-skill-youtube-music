@@ -79,7 +79,7 @@ class YoutubeMusicSkill(OVOSCommonPlaybackSkill):
                                         base_score=base_score,
                                         media_type=media_type)
                 if isinstance(v, MusicArtist):
-                    title = v.title + " (Featured Tracks)"
+                    title = v.name + " (Featured Tracks)"
                 elif isinstance(v, MusicAlbum):
                     title = v.title + " (Full Album)"
                 elif isinstance(v, MusicPlaylist):
