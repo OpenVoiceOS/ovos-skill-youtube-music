@@ -73,13 +73,13 @@ class YoutubeMusicSkill(OVOSCommonPlaybackSkill):
 
         idx = 0
         for v in self.search_yt(phrase):
-            if isinstance(v, MusicPlaylist):
+            if isinstance(v, (MusicPlaylist, MusicArtist)):
                 # albums / artists / playlists
                 score = self.calc_score(phrase, v, idx,
                                         base_score=base_score,
                                         media_type=media_type)
                 if isinstance(v, MusicArtist):
-                    title = v.artist + " (Featured Tracks)"
+                    title = v.title + " (Featured Tracks)"
                 elif isinstance(v, MusicAlbum):
                     title = v.title + " (Full Album)"
                 elif isinstance(v, MusicPlaylist):
