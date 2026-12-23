@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.11a1](https://github.com/OpenVoiceOS/ovos-skill-youtube-music/tree/0.1.11a1) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-youtube-music/compare/0.1.10a3...0.1.11a1)
+
+**Merged pull requests:**
+
+- fix: load the installed skill [\#54](https://github.com/OpenVoiceOS/ovos-skill-youtube-music/pull/54) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.1.10a3](https://github.com/OpenVoiceOS/ovos-skill-youtube-music/tree/0.1.10a3) (2026-09-02)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-youtube-music/compare/0.1.10a2...0.1.10a3)
